@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light/Dark Mode Toggle</title>
+  <style>
+    
+    
+  </style>
+</head>
+<body>
+    <h1> Day 9</h1>
+    <h1>Mini Project 1</h1>
+  <h1>Light/Dark Mode Toggle</h1>
+  <p>Click the button below to switch themes.</p>
+  <button id="toggleBtn">Switch to Dark Mode</button>
+
+  <script>
+    const toggleBtn = document.getElementById("toggleBtn");
+    const body = document.body;
+
+    toggleBtn.addEventListener("click", () => {
+      body.classList.toggle("dark-mode");
+
+      if (body.classList.contains("dark-mode")) {
+        toggleBtn.textContent = "Switch to Light Mode";
+      } else {
+        toggleBtn.textContent = "Switch to Dark Mode";
+      }
+    });
+  </script>
+ <h1>Mini Project 2</h1>
+<h1>Stopwatch Timer</h1> <div id="display">0</div> <button id="startBtn">Start</button> <button id="stopBtn">Stop</button> <button id="resetBtn">Reset</button> <script> let timer; let seconds = 0; const display = document.getElementById("display"); const startBtn = document.getElementById("startBtn"); const stopBtn = document.getElementById("stopBtn"); const resetBtn = document.getElementById("resetBtn"); // Start Timer startBtn.addEventListener("click", () => { if (!timer) { timer = setInterval(() => { seconds++; display.textContent = seconds; }, 1000); } }); // Stop Timer stopBtn.addEventListener("click", () => { clearInterval(timer); timer = null; }); // Reset Timer resetBtn.addEventListener("click", () => { clearInterval(timer); timer = null; seconds = 0; display.textContent = seconds; }); </script> </body>
+<h1>Mini Project 3</h1>
+<h1>Live Search Filter</h1> <input type="text" id="searchBox" placeholder="Search names..."> <ul id="itemList"> <li>Apple</li> <li>Banana</li> <li>Orange</li> <li>Mango</li> <li>Grapes</li> <li>Pineapple</li> <li>Strawberry</li> <li>Watermelon</li> <li>Blueberry</li> <li>Cherry</li> </ul> <script> const searchBox = document.getElementById("searchBox"); const itemList = document.getElementById("itemList"); const items = itemList.getElementsByTagName("li"); searchBox.addEventListener("keyup", () => { const filter = searchBox.value.toLowerCase(); for (let i = 0; i < items.length; i++) { let text = items[i].textContent.toLowerCase(); if (text.includes(filter)) { items[i].style.display = ""; } else { items[i].style.display = "none"; } } }); </script> 
+<h1>Mini Project 4</h1>
+<h1>Dynamic Theme Switcher</h1> <p>Click a button to change the theme instantly.</p> <button class="theme-btn blue" onclick="setTheme('blue-theme')">Blue</button> <button class="theme-btn green" onclick="setTheme('green-theme')">Green</button> <button class="theme-btn yellow" onclick="setTheme('yellow-theme')">Yellow</button> <button class="theme-btn red" onclick="setTheme('red-theme')">Red</button> <script> function setTheme(theme) { document.body.className = theme; } </script>
+<h1>Mini Project 5</h1>
+<h1>To-Do List App</h1> <input type="text" id="taskInput" placeholder="Enter a new task"> <button id="addBtn">Add Task</button> <ul id="taskList"></ul>
+<script> const taskInput = document.getElementById("taskInput"); const addBtn = document.getElementById("addBtn"); const taskList = document.getElementById("taskList"); // Add Task addBtn.addEventListener("click", () => { const taskText = taskInput.value.trim(); if (taskText === "") return; const li = document.createElement("li"); li.textContent = taskText; // Toggle completed on click li.addEventListener("click", () => { li.classList.toggle("completed"); });
+// Remove button const removeBtn = document.createElement("button"); removeBtn.textContent = "Remove"; removeBtn.className = "remove-btn"; removeBtn.addEventListener("click", (e) => { e.stopPropagation(); // Prevent triggering complete toggle taskList.removeChild(li); }); li.appendChild(removeBtn); taskList.appendChild(li); taskInput.value = ""; }); </script>
+<h1>Mini Project 6</h1>
+<h1>Word Counter</h1> <textarea id="textInput" placeholder="Type your text here..."></textarea> <div id="count">Word Count: 0</div> <script> const textInput = document.getElementById("textInput"); const countDisplay = document.getElementById("count"); textInput.addEventListener("input", () => { // Trim whitespace and split by spaces const text = textInput.value.trim(); // Handle empty input if (text === "")} { countDisplay.textContent = "Word Count: 0"; return; }
+} // Split by spaces and filter out empty strings (handles consecutive spaces) const words = text.split(/\s+/).filter(word => word.length > 0); countDisplay.textContent = "Word Count: " + words.length; });
+</script>
+
+
+<h1>Day 10</h1>
+<h1>Mini Project 1</h1>
+<h2>1. Click Counter</h2>
+<p id="c">0</p>
+<button onclick="c.innerText=+c.innerText+1">Click</button>
+
+<h2>2. Image Preview</h2>
+<input type="file" onchange="img.src=URL.createObjectURL(event.target.files[0])">
+<img id="img" width="150">
+
+<h2>3. Keyboard Shortcut (Ctrl+S)</h2>
+
+<h2>4. Quiz</h2>
+<button onclick="score()">Answer Correct</button>
+<p id="s">0</p>
+
+<h2>5. Drag & Drop</h2>
+<div class="box" ondrop="drop(event)" ondragover="event.preventDefault()"></div>
+<div class="box" draggable="true" ondragstart="event.dataTransfer.setData('id',event.target.id)" id="b"></div>
+
+<h2>6. Key Logger</h2>
+<p id="key"></p>
+
+<script>
+document.addEventListener("keydown",e=>{
+if(e.ctrlKey && e.key==="s"){e.preventDefault();alert("Save")}
+key.innerText=e.key;
+})
+
+let sc=0;
+function score(){s.innerText=++sc}
+
+function drop(e){
+e.preventDefault();
+e.target.appendChild(document.getElementById("b"))
+}
+</script>
+
+<h1>Day 11</h1>
+<h2>1. Stopwatch (SessionStorage)</h2>
+<p id="t">0</p>
+<button onclick="run()">Start</button>
+
+<h2>2. Notes App</h2>
+<textarea id="note"></textarea>
+<button onclick="save()">Save</button>
+
+<h2>3. Persistent To-Do</h2>
+<input id="pt"><button onclick="add()">Add</button>
+<ul id="ul"></ul>
+
+<h2>4. Survey</h2>
+<input id="name" placeholder="Name">
+<button onclick="saveForm()">Save</button>
+
+<h2>5. Cart</h2>
+<button onclick="cart.push(100)">Add Item</button>
+<p>Total: <span id="total">0</span></p>
+
+<h2>6. Expense Tracker</h2>
+<input id="amt">
+<button onclick="exp()">Add</button>
+
+<script>
+let time=sessionStorage.getItem("t")||0;
+t.innerText=time;
+function run(){
+setInterval(()=>{
+t.innerText=++time;
+sessionStorage.setItem("t",time)
+},1000)
+}
+
+note.value=localStorage.getItem("note")||"";
+function save(){localStorage.setItem("note",note.value)}
+
+let todos=JSON.parse(localStorage.getItem("todos"))||[];
+function add(){
+todos.push(pt.value);
+localStorage.setItem("todos",JSON.stringify(todos));
+location.reload();
+}
+todos.forEach(x=>{let li=document.createElement("li");li.innerText=x;ul.appendChild(li)})
+
+function saveForm(){localStorage.setItem("name",name.value)}
+
+let cart=[];
+function exp(){
+cart.push(+amt.value);
+total.innerText=cart.reduce((a,b)=>a+b,0)
+}
+</script>
+
+<h1>Day 12</h1>
+<h2>1. Inventory</h2>
+<button onclick="alert(inv())">Total Value</button>
+
+<h2>2. Library</h2>
+<button onclick="alert(books.filter(b=>b.available).length)">Available Books</button>
+
+<h2>3. Student Average</h2>
+<button onclick="avg()">Calculate</button>
+<p id="a"></p>
+
+<h2>4. Orders</h2>
+<button onclick="alert(revenue)">Revenue</button>
+
+<h2>5. Performance</h2>
+<button onclick="alert('Top Student: John')">Show</button>
+
+<h2>6. Fulfillment</h2>
+<button onclick="alert(orders.filter(o=>o.status=='pending').length)">Pending</button>
+
+<script>
+let inventory=[{q:10,p:5},{q:3,p:20}];
+function inv(){return inventory.reduce((s,i)=>s+i.q*i.p,0)}
+
+let books=[{available:true},{available:false}];
+
+let students=[{m:[80,90,70]}];
+function avg(){a.innerText=students[0].m.reduce((x,y)=>x+y)/3}
+
+let orders=[{total:200,status:"pending"},{total:300,status:"done"}];
+let revenue=orders.reduce((s,o)=>s+o.total,0);
+</script>
+
